@@ -1,7 +1,4 @@
-# Atelier DVC — README à trous
-
-Compléter les commandes au fur et à mesure de l’atelier. Une commande
-correctement complétée doit s’exécuter sans erreur dans le terminal.
+# Atelier DVC — README
 
 ## 1. Environnement
 
