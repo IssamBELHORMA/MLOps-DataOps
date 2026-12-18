@@ -183,3 +183,36 @@ les erreurs font partie de l’apprentissage.
 - Paramètre modifié pour la démonstration : `train.n_estimators` 200 → 400
 - Étape rejouée après modification : `train`, puis `evaluate`
 - Étape non rejouée après modification : `prepare`
+
+## 8. TP2 — Instrumenter l’entraînement avec MLflow
+
+Script : `src/train_mlflow.py`. À chaque exécution, il crée un run dans
+l’expérience `churn-classification`, logge les hyperparamètres, `git_commit`,
+`dvc_data_hash`, les métriques, `plots/` (matrice de confusion, courbe ROC) et
+le modèle, puis enregistre une nouvelle version de `churn-model` avec l’alias
+`@staging`.
+
+Terminal 1 — serveur MLflow (reste ouvert) :
+
+```bash
+mlflow server --backend-store-uri sqlite:///mlflow.db --artifacts-destination ./mlruns --host 127.0.0.1 --port 5000
+```
+
+Terminal 2 — entraînements :
+
+```bash
+export MLFLOW_TRACKING_URI=http://127.0.0.1:5000
+dvc repro prepare                # données préparées, si besoin
+python src/train_mlflow.py       # run 1 : train.max_depth = 8
+# modifier train.max_depth dans params.yaml, puis relancer (runs 2 et 3)
+python src/train_mlflow.py
+```
+
+UI : http://127.0.0.1:5000 → expérience `churn-classification` → cocher les
+runs → **Compare**.
+
+| Run | max_depth | accuracy | F1 | ROC-AUC | Version `churn-model` |
+|---|---|---|---|---|---|
+| | | | | | |
+| | | | | | |
+| | | | | | |
